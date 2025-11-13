@@ -1,0 +1,73 @@
+:root {
+  --bg: #0b1220;
+  --card: #101827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --primary: #0ea5e9;
+  --primary-600: #0284c7;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(80rem 80rem at 20% -10%, #0b1a30, var(--bg)); color: var(--text); }
+
+.page { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+
+.card { width: 100%; max-width: 720px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); backdrop-filter: blur(6px); }
+.title { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.2px; }
+.subtitle { margin: 0 0 20px; color: var(--muted); }
+
+.form { display: grid; gap: 16px; }
+.field { display: grid; gap: 8px; }
+.field label { font-size: 14px; color: var(--muted); }
+.field input { height: 42px; padding: 0 12px; border-radius: 10px; background: #0d1525; border: 1px solid #1f2a44; color: var(--text); outline: none; transition: border-color .2s, box-shadow .2s; }
+.field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+
+.button { height: 44px; border: none; border-radius: 10px; background: linear-gradient(90deg, var(--primary), var(--primary-600)); color: white; font-weight: 600; letter-spacing: 0.3px; cursor: pointer; transition: transform .06s ease, filter .2s; }
+.button:hover { filter: brightness(1.05); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Área oculta para render do recibo */
+.print-area { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; }
+
+/* Layout do recibo para o PDF (A4 width ratio) */
+.receipt { width: 794px; /* ~A4 @ 96dpi */ background: #fff; color: #0f172a; padding: 32px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial; }
+
+.receipt-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 44px; height: 44px; display: grid; place-items: center; background: linear-gradient(135deg, #0ea5e9, #22d3ee); color: white; border-radius: 10px; font-size: 20px; box-shadow: 0 6px 14px rgba(14,165,233,0.35); }
+.brand-text { display: grid; }
+.brand-name { font-weight: 800; letter-spacing: .2px; }
+.brand-sub { color: #475569; font-size: 13px; }
+.receipt-meta { text-align: right; color: #334155; font-size: 14px; }
+
+.divider { height: 8px; margin: 18px 0 24px; background: linear-gradient(90deg, rgba(14,165,233,.2), rgba(34,211,238,.2)); border-radius: 999px; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.info-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; }
+.info-item .label { color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 4px; }
+.info-item .value { font-weight: 600; color: #0f172a; }
+
+.table { margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+.table-header, .table-row { display: grid; grid-template-columns: 1fr 80px; gap: 12px; padding: 12px 14px; }
+.table-header { background: #0ea5e9; color: white; font-weight: 700; letter-spacing: .2px; }
+.table-row { background: #ffffff; border-top: 1px solid #e2e8f0; }
+.right { text-align: right; }
+
+.table-footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 8px 14px 12px; }
+.table-footer .spacer { height: 4px; }
+.table-footer .row { display: flex; justify-content: flex-end; gap: 16px; padding: 4px 0; color: #0f172a; }
+.table-footer .row .label { width: 120px; text-align: right; color: #475569; }
+.table-footer .row .value { width: 120px; text-align: right; font-weight: 700; }
+.table-footer .row.total .label, .table-footer .row.total .value { font-size: 18px; }
+
+.notes { margin-top: 18px; background: #f8fafc; border: 1px dashed #cbd5e1; color: #334155; padding: 12px 14px; border-radius: 8px; }
+
+.signature-area { margin-top: 28px; text-align: center; }
+.signature-line { width: 280px; height: 1px; background: #0f172a; margin: 40px auto 8px; }
+.signature-label { color: #475569; font-size: 13px; }
+
+.footer { margin-top: 24px; text-align: center; color: #64748b; font-size: 12px; }
